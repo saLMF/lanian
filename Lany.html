@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>LANY</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg1: #0a0a1a;
+        --bg2: #0d0d2b;
+        --accent1: #7b5ea7;
+        --accent2: #a259d9;
+        --accent3: #c084fc;
+        --text: #e2e0ff;
+        --muted: #8884aa;
+        --card: rgba(123, 94, 167, 0.12);
+        --border: rgba(192, 132, 252, 0.2);
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg1);
+        color: var(--text);
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+      body.light {
+        --bg1: #f0eeff;
+        --bg2: #ede8ff;
+        --accent1: #7b5ea7;
+        --accent2: #a259d9;
+        --accent3: #7c3aed;
+        --text: #1a1035;
+        --muted: #5b4f7a;
+        --card: rgba(123, 94, 167, 0.08);
+        --border: rgba(124, 58, 237, 0.2);
+      }
+
+      /* BG BLOBS */
+      .blob {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.18;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .blob1 {
+        width: 600px;
+        height: 600px;
+        background: #7b5ea7;
+        top: -200px;
+        left: -200px;
+      }
+      .blob2 {
+        width: 400px;
+        height: 400px;
+        background: #c084fc;
+        bottom: -100px;
+        right: -100px;
+      }
+      .blob3 {
+        width: 300px;
+        height: 300px;
+        background: #a259d9;
+        top: 40%;
+        left: 55%;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        width: 100%;
+        padding: 18px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(10, 10, 26, 0.7);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        z-index: 1000;
+      }
+      body.light nav {
+        background: rgba(240, 238, 255, 0.75);
+      }
+      .logo {
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        color: var(--accent3);
+      }
+      .nav-right {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .nav-link {
+        font-size: 13px;
+        color: var(--muted);
+        text-decoration: none;
+        letter-spacing: 1px;
+        transition: color 0.3s;
+      }
+      .nav-link:hover {
+        color: var(--accent3);
+      }
+      .toggle-btn {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 6px 14px;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 13px;
+        font-family: "Inter", sans-serif;
+        transition: 0.3s;
+      }
+      .toggle-btn:hover {
+        background: var(--accent1);
+        color: #fff;
+      }
+
+      /* HERO */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 100px 30px 60px;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-tag {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: var(--accent3);
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        opacity: 0.8;
+      }
+      .hero h1 {
+        font-size: clamp(60px, 12vw, 120px);
+        font-weight: 700;
+        letter-spacing: 12px;
+        color: var(--text);
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+      .hero h1 span {
+        color: var(--accent3);
+      }
+      .hero-sub {
+        font-size: 13px;
+        letter-spacing: 3px;
+        color: var(--muted);
+        margin-bottom: 24px;
+        text-transform: uppercase;
+      }
+      .desc {
+        max-width: 620px;
+        font-size: 15px;
+        line-height: 1.85;
+        color: var(--muted);
+        margin-bottom: 36px;
+      }
+      .btn-group {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .btn {
+        padding: 13px 30px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-family: "Inter", sans-serif;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .btn-primary {
+        background: var(--accent2);
+        color: #fff;
+        border: none;
+      }
+      .btn-primary:hover {
+        background: var(--accent3);
+        transform: translateY(-2px);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--accent3);
+        border: 1px solid var(--accent3);
+      }
+      .btn-outline:hover {
+        background: var(--accent3);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      /* LYRICS TICKER */
+      .lyrics-bar {
+        width: 100%;
+        padding: 14px 0;
+        background: rgba(123, 94, 167, 0.15);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        overflow: hidden;
+        white-space: nowrap;
+        position: relative;
+      }
+      .lyrics-inner {
+        display: inline-block;
+        animation: ticker 30s linear infinite;
+        font-size: 13px;
+        letter-spacing: 2px;
+        color: var(--accent3);
+        opacity: 0.85;
+      }
+      @keyframes ticker {
+        0% {
+          transform: translateX(100vw);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      /* MUSIC SECTION */
+      #music-section {
+        padding: 80px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+      .section-label {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: var(--accent3);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .section-title {
+        font-size: clamp(24px, 4vw, 36px);
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 40px;
+        text-align: center;
+      }
+      .card {
+        width: 100%;
+        max-width: 780px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 30px;
+        border-radius: 20px;
+      }
+
+      /* ERAS GRID */
+      #albums {
+        padding: 60px 30px 80px;
+        position: relative;
+        z-index: 1;
+      }
+      .eras-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .era-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .era-card:hover {
+        background: rgba(162, 89, 217, 0.2);
+        border-color: var(--accent3);
+        transform: translateY(-4px);
+      }
+      .era-icon {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+      .era-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+      }
+      .era-year {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* FOOTER */
+      footer {
+        padding: 40px 30px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 2px;
+        border-top: 1px solid var(--border);
+        position: relative;
+        z-index: 1;
+      }
+
+      /* PARTICLES */
+      .particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 0;
+        color: var(--accent3);
+        opacity: 0;
+        animation: rise 10s linear infinite;
+      }
+      @keyframes rise {
+        0% {
+          transform: translateY(0) scale(0.5);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.5;
+        }
+        90% {
+          opacity: 0.2;
+        }
+        100% {
+          transform: translateY(-110vh) scale(1);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+
+    <nav>
+      <span class="logo">LANY</span>
+      <div class="nav-right">
+        <a
+          class="nav-link"
+          href="#music-section"
+          >Music</a
+        >
+        <a
+          class="nav-link"
+          href="#albums"
+          >Albums</a
+        >
+        <button
+          class="toggle-btn"
+          onclick="toggleMode()"
+        >
+          ☀ / ☾
+        </button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <p class="hero-tag">Los Angeles New York</p>
+      <h1>L<span>A</span>NY</h1>
+      <p class="hero-sub">Paul Klein · Jake Goss · Les Priest</p>
+      <p class="desc">
+        LANY adalah trio indie-pop dari Los Angeles yang dikenal lewat melodi
+        synth yang memukau dan lirik yang penuh kejujuran emosional. Dari LANY
+        hingga gg bb xx, setiap album membawa kita lebih dalam ke dunia mereka
+        yang puitis dan cinematik.
+      </p>
+      <div class="btn-group">
+        <button
+          class="btn btn-primary"
+          onclick="
+            document
+              .getElementById('music-section')
+              .scrollIntoView({behavior: 'smooth'})
+          "
+        >
+          Play Music ♫
+        </button>
+        <button
+          class="btn btn-outline"
+          onclick="
+            document
+              .getElementById('albums')
+              .scrollIntoView({behavior: 'smooth'})
+          "
+        >
+          Explore Albums
+        </button>
+      </div>
+    </section>
+
+    <div class="lyrics-bar">
+      <span class="lyrics-inner">
+        &nbsp;&nbsp;&nbsp; ILYSB &nbsp;·&nbsp; Super Far &nbsp;·&nbsp; If This
+        Is The Last Time &nbsp;·&nbsp; Thick And Thin &nbsp;·&nbsp; It Was Love
+        &nbsp;·&nbsp; When You're Drunk &nbsp;·&nbsp; I Don't Wanna Love You
+        Anymore &nbsp;·&nbsp; Pink Skies &nbsp;·&nbsp; ILYSB &nbsp;·&nbsp; Super
+        Far &nbsp;·&nbsp; If This Is The Last Time &nbsp;·&nbsp; Thick And Thin
+        &nbsp;·&nbsp; It Was Love &nbsp;·&nbsp; When You're Drunk &nbsp;·&nbsp;
+        I Don't Wanna Love You Anymore &nbsp;·&nbsp; Pink Skies &nbsp;·&nbsp;
+      </span>
+    </div>
+
+    <section id="music-section">
+      <p class="section-label">Stream</p>
+      <h2 class="section-title">LANY Playlist</h2>
+      <div class="card">
+        <iframe
+          style="border-radius: 12px"
+          src="https://open.spotify.com/embed/album/5w3zZsY4gg9M0L599NNmV2?utm_source=generator"
+          width="100%"
+          height="380"
+          frameborder="0"
+          allow="
+            autoplay;
+            clipboard-write;
+            encrypted-media;
+            fullscreen;
+            picture-in-picture;
+          "
+          loading="lazy"
+        >
+        </iframe>
+      </div>
+    </section>
+
+    <section id="albums">
+      <div style="text-align: center; margin-bottom: 40px">
+        <p class="section-label">Discography</p>
+        <h2 class="section-title">Every Era</h2>
+      </div>
+      <div class="eras-grid">
+        <div
+          class="era-card"
+          onclick="setAccent('#7b5ea7')"
+        >
+          <div class="era-icon">◈</div>
+          <div class="era-name">LANY</div>
+          <div class="era-year">2017</div>
+        </div>
+        <div
+          class="era-card"
+          onclick="setAccent('#c084fc')"
+        >
+          <div class="era-icon">◉</div>
+          <div class="era-name">Malibu Nights</div>
+          <div class="era-year">2018</div>
+        </div>
+        <div
+          class="era-card"
+          onclick="setAccent('#60a5fa')"
+        >
+          <div class="era-icon">◇</div>
+          <div class="era-name">Mama's Boy</div>
+          <div class="era-year">2020</div>
+        </div>
+        <div
+          class="era-card"
+          onclick="setAccent('#f472b6')"
+        >
+          <div class="era-icon">◎</div>
+          <div class="era-name">gg bb xx</div>
+          <div class="era-year">2022</div>
+        </div>
+        <div
+          class="era-card"
+          onclick="setAccent('#a78bfa')"
+        >
+          <div class="era-icon">◆</div>
+          <div class="era-name">I Quit</div>
+          <div class="era-year">2024</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p
+        style="
+          letter-spacing: 6px;
+          font-size: 14px;
+          color: var(--accent3);
+          margin-bottom: 8px;
+        "
+      >
+        LANY
+      </p>
+      <p>los angeles · new york · everywhere you are</p>
+    </footer>
+
+    <script>
+      function toggleMode() {
+        document.body.classList.toggle("light");
+      }
+      function setAccent(c) {
+        document.documentElement.style.setProperty("--accent2", c);
+        ~document.documentElement.style.setProperty("--accent3", c);
+      }
+
+      const symbols = ["✦", "◆", "◇", "◈", "✧", "◉"];
+      setInterval(() => {
+        let p = document.createElement("div");
+        p.className = "particle";
+        p.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        p.style.left = Math.random() * 100 + "%";
+        p.style.bottom = "0";
+        p.style.fontSize = 10 + Math.random() * 12 + "px";
+        p.style.animationDuration = 7 + Math.random() * 8 + "s";
+        p.style.animationDelay = Math.random() * 3 + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 15000);
+      }, 800);
+    </script>
+  </body>
+</html>
